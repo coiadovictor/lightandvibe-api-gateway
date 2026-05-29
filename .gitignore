@@ -1,0 +1,23 @@
+# Build outputs
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Environment-specific config (contém credenciais — NÃO commitar)
+appsettings.Homolog.json
+appsettings.Production.json
+appsettings.Development.json
+
+# Secrets / certificados
+*.pfx
+*.p12
+*.key
+secrets.json
+
+# OS
+.DS_Store
+Thumbs.db

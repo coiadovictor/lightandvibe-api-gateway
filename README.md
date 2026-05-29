@@ -50,11 +50,46 @@ Antes do primeiro uso, rode no Supabase o DDL de auditoria:
 `SQL/controle_integracao.sql`. As demais tabelas (pag_*, fat_*) são as mesmas já
 usadas pelo legado.
 
+## Branches e ambientes
+
+| Branch | Ambiente | Supabase |
+|---|---|---|
+| `develop` | Homologação | `n8n-n8n-supabase-homolog` |
+| `main` | Produção | `n8n-rh-supabase-producao` |
+
+O EasyPanel deve ter **dois serviços Docker**, um por branch. As env vars abaixo
+devem ser configuradas em cada serviço (valores distintos por ambiente).
+
 ## Deploy (EasyPanel)
 
 Build da imagem via `Dockerfile` (porta 8080). O EasyPanel faz o proxy/HTTPS.
 O `ForwardedHeaders` já está configurado para capturar o IP real do chamador
 (coluna `origem` em `controle_integracao`).
+
+### Env vars obrigatórias por serviço
+
+**Serviço `develop` (homologação):**
+
+| Variável | Valor |
+|---|---|
+| `ASPNETCORE_ENVIRONMENT` | `Homolog` |
+| `Supabase__Url` | `https://n8n-n8n-supabase-homolog.pantq2.easypanel.host` |
+| `Supabase__Key` | service_role JWT do Supabase homolog |
+| `Integracao__EncryptionKey` | EncryptionKey homolog (Base64 32 bytes) |
+| `Integracao__ApiKey` | ApiKey homolog |
+
+**Serviço `main` (produção):**
+
+| Variável | Valor |
+|---|---|
+| `ASPNETCORE_ENVIRONMENT` | `Production` |
+| `Supabase__Url` | `https://n8n-rh-supabase-producao.pantq2.easypanel.host` |
+| `Supabase__Key` | service_role JWT do Supabase produção |
+| `Integracao__EncryptionKey` | EncryptionKey produção (Base64 32 bytes) |
+| `Integracao__ApiKey` | ApiKey produção |
+
+> As chaves `EncryptionKey` e `ApiKey` devem ser **idênticas** às configuradas no
+> app legado `Yak.RH.Automacao.Supabase` para o mesmo ambiente.
 
 ## Observações
 

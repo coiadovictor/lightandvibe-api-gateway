@@ -16,6 +16,8 @@
 
     <ItemGroup>
         <Content Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+        <Content Update="appsettings.Homolog.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('appsettings.Homolog.json')" />
+        <Content Update="appsettings.Production.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('appsettings.Production.json')" />
     </ItemGroup>
 
 </Project>
