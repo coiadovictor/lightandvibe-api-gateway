@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "NFsSCJY0XmB9+r3gKwB3Bhc5PYpmo2eUzOI/33NPSiE=",
+  "Source": "LightAndVibe.ApiGateway",
+  "BasePath": "_content/LightAndVibe.ApiGateway",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
